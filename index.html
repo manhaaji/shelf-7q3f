@@ -528,6 +528,7 @@
   font-family:'Segoe UI',Tahoma,sans-serif;font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.3);
   direction:rtl;padding:6px 10px}
 .ed-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#edTools[hidden]{display:none !important}
 .ed-row+.ed-row{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.12)}
 .ed-btn{font:inherit;padding:6px 10px;border:0;border-radius:7px;background:#c9a227;color:#141a2f;
   font-weight:700;cursor:pointer;line-height:1.1;white-space:nowrap}
@@ -5451,7 +5452,7 @@
     state.on=!state.on; toggle.classList.toggle('on',state.on);
     toggle.textContent=state.on?'قفل التعديل':'تعديل';
     hint.textContent=state.on?'التعديل مفتوح — اضغط على أي عنصر':'التعديل مقفول';
-    if(!state.on)clearSel(); refresh();
+    if(!state.on)clearSel(); refresh(); fitBar();
   });
   document.getElementById('edPrint').addEventListener('click',function(){ clearSel(); setTimeout(function(){window.print();},120); });
   document.getElementById('edUndo').addEventListener('click',function(){ var h=undoStack.pop(); if(!h)return; restore(h.b); redoStack.push(h); refresh(); });
