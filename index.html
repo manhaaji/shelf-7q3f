@@ -538,6 +538,14 @@
   *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
   [contenteditable]{outline:none !important;background:none !important}
 }
+
+/* ==== clean reading view on the web (studio chrome hidden, same as print) ==== */
+@media screen{
+  .no-print, .studio-bar, .theme-drawer, .cover-overlay-badge { display:none !important; }
+  .pages-workspace { padding:0 !important; gap:0 !important; }
+  body { background:#232838 !important; align-items:center !important; gap:0 !important; }
+  article.a4-page { margin-left:auto !important; margin-right:auto !important; }
+}
 </style>
 </head>
 <body>
