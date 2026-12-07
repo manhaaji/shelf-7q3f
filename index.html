@@ -648,6 +648,11 @@
 .ed-sel{outline:2px dashed #c99634 !important;outline-offset:1px}
 [contenteditable="true"]{outline:2px solid #3b82f6 !important;outline-offset:2px;cursor:text}
 @media print{.ed-root,.ed-fab,.ed-bar,.ed-handles,.ed-guide,.ed-intro,.ed-toast{display:none !important}body{padding-top:0 !important}}
+
+/* note-box opacity */
+.info-card{background:rgba(255,251,240,.95);}
+.info-card.gold-card{background:rgba(255,251,240,.95);}
+.info-card.crimson-card{background:rgba(255,251,240,.95);}
 </style>
 </head>
 <body>
@@ -5857,6 +5862,18 @@ document.addEventListener('keydown',function(e){
 document.addEventListener('click',function(e){
   if(!on)return; var a=e.target.closest&&e.target.closest('a[href]');
   if(a&&!e.target.closest('.ed-root'))e.preventDefault();
+},true);
+
+
+/* AUTOSAVE_ON_INPUT: keep the last keystrokes even if the user never blurs */
+document.addEventListener('input',function(e){
+  if(!on)return; var el=e.target;
+  if(!el||!el.closest)return;
+  if(!el.closest('.a4-page'))return;
+  var t=el.closest('[contenteditable="true"]')||el;
+  if(!t||t===document.body)return;
+  try{ touched.set(pathOf(t),t); }catch(err){}
+  scheduleSave();
 },true);
 
 function boot(){ buildUI(); var n=loadSaved(); if(n)toast('فيه '+n+' تعديل محفوظ');
