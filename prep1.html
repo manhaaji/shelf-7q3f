@@ -7045,7 +7045,22 @@ window.__ed={setOn:function(v){setOn(v);},isOn:function(){return on;},save:funct
   html.ed-msdrag .a4-page * { touch-action: none !important; }
 
   .ed-mshelp { font-size: 11.5px; opacity: .8; margin-inline-start: auto; white-space: nowrap; }
-  @media (max-width: 760px) { .ed-mshelp { display: none; } }
+
+  /* on a phone the two rows stay on one line each and scroll sideways,
+     so the bar does not eat half the screen */
+  @media (max-width: 760px) {
+    .ed-mshelp { display: none; }
+    #edMsRow, #edMsRow2 {
+      flex-wrap: nowrap !important;
+      overflow-x: auto; overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+    }
+    #edMsRow .ed-btn, #edMsRow2 .ed-btn { flex: 0 0 auto; padding: 6px 8px; }
+    #edMsRow2 .ed-lbl, #edMsRow .ed-lbl { flex: 0 0 auto; }
+    #edMsRow2 .ed-sel-in, #edMsRow .ed-sel-in { flex: 0 0 auto; }
+    .ed-mscount { flex: 0 0 auto; }
+  }
 }
 
 @media print {
