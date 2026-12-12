@@ -6090,7 +6090,7 @@ window.__ed={setOn:function(v){setOn(v);},save:function(){saveNow(true);},select
   var bg = document.getElementById('rangeBgOp'), wm = document.getElementById('rangeWmOp');
   function vals(){
     var b = bg ? parseFloat(bg.value) : 27, w = wm ? parseFloat(wm.value) : 21;
-    return { bg: Math.min(1, (b/50)*1.7), size: (w/40)*286, op: Math.min(0.85, (w/40)*1.048) };
+    return { bg: Math.min(1, (b/50)*1.7), size: (w/40)*168, op: Math.min(0.85, (w/40)*1.048) };
   }
   function apply(){
     var d = null; try { d = f.contentDocument; } catch(e){ return; }
@@ -6102,7 +6102,7 @@ window.__ed={setOn:function(v){setOn(v);},save:function(){saveNow(true);},select
         ':root{ --bg-cover-opacity:0.92; }',
         '.wm-layer{ display:none !important; }',
         '#ded-wm{ position:absolute; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; pointer-events:none; overflow:hidden; }',
-        '#ded-wm .t{ transform:rotate(-28deg); font-weight:900; font-family:var(--font-heavy,inherit); font-size:150px; line-height:1.05; color:#c99634; opacity:0.55; white-space:nowrap; text-align:center; }',
+        '#ded-wm .t{ transform:rotate(-28deg); font-weight:900; font-family:var(--font-heavy,inherit); font-size:84px; line-height:1.05; color:#c99634; opacity:0.55; white-space:nowrap; text-align:center; }',
         '#ded-wm .t small{ display:block; font-size:51px; letter-spacing:4px; color:#c99634; }'
       ].join('\n');
       d.head.appendChild(st);
