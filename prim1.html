@@ -6077,9 +6077,51 @@ window.__ed={setOn:function(v){setOn(v);},save:function(){saveNow(true);},select
   function apply(){
     var d = frameDoc(); if(!d) return;
     var r = d.documentElement;
-    if(bg) r.style.setProperty('--bg-cover-opacity', (bg.value/100).toFixed(2));
-    if(wm) r.style.setProperty('--wm-opacity', (wm.value/100).toFixed(2));
   }
+  if(bg) bg.addEventListener('input', apply);
+  if(wm) wm.addEventListener('input', apply);
+})();
+</script>
+
+<script id="ded-frame-fixes">
+(function(){
+  var f = document.querySelector('#intro-page .ded-frame');
+  if(!f) return;
+  var bg = document.getElementById('rangeBgOp'), wm = document.getElementById('rangeWmOp');
+  function vals(){
+    var b = bg ? parseFloat(bg.value) : 27, w = wm ? parseFloat(wm.value) : 21;
+    return { bg: Math.min(1, (b/50)*1.7), size: (w/40)*286, op: Math.min(0.85, (w/40)*1.048) };
+  }
+  function apply(){
+    var d = null; try { d = f.contentDocument; } catch(e){ return; }
+    if(!d || !d.documentElement || !d.head || !d.body) return;
+    if(!d.getElementById('ded-fix')){
+      var st = d.createElement('style'); st.id = 'ded-fix';
+      st.textContent = [
+        '@media screen{ .studio-bar{display:none !important} .workspace{padding:0 !important; overflow:hidden !important} body{padding-bottom:0 !important; min-height:0 !important; background:#fff !important} }',
+        ':root{ --bg-cover-opacity:0.92; }',
+        '.wm-layer{ display:none !important; }',
+        '#ded-wm{ position:absolute; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; pointer-events:none; overflow:hidden; }',
+        '#ded-wm .t{ transform:rotate(-28deg); font-weight:900; font-family:var(--font-heavy,inherit); font-size:150px; line-height:1.05; color:#c99634; opacity:0.55; white-space:nowrap; text-align:center; }',
+        '#ded-wm .t small{ display:block; font-size:51px; letter-spacing:4px; color:#c99634; }'
+      ].join('\n');
+      d.head.appendChild(st);
+    }
+    if(!d.getElementById('ded-wm')){
+      var pg = d.querySelector('.a4-page') || d.body;
+      if(!pg) return;
+      var el = d.createElement('div'); el.id = 'ded-wm';
+      el.innerHTML = '<div class="t">سلسلة مذكرات المازن<small>إعداد أ/ سوزان رزق</small></div>';
+      pg.appendChild(el);
+    }
+    var v = vals();
+    d.documentElement.style.setProperty('--bg-cover-opacity', v.bg.toFixed(3));
+    var t = d.querySelector('#ded-wm .t');
+    if(t){ t.style.fontSize = v.size.toFixed(0)+'px'; t.style.opacity = v.op.toFixed(3);
+      var sm = t.querySelector('small'); if(sm) sm.style.fontSize = (v.size*0.34).toFixed(0)+'px'; }
+  }
+  apply();
+  f.addEventListener('load', apply);
   if(bg) bg.addEventListener('input', apply);
   if(wm) wm.addEventListener('input', apply);
 })();
